@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <title>Chat WebSocket App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <div id="auth-section">
+            <h2>Gestão de Acesso</h2>
+            <input type="text" id="username" placeholder="Usuário">
+            <input type="password" id="password" placeholder="Senha">
+            <button onclick="login()">Entrar</button>
+            <button onclick="register()">Cadastrar</button>
+            <p id="auth-msg"></p>
+        </div>
+
+        <div id="dashboard-section" style="display: none;">
+            <h2>Dashboard - Salas Disponíveis</h2>
+            <div id="room-list"></div>
+            <div class="create-room">
+                <input type="text" id="new-room-name" placeholder="Nome da nova sala">
+                <button onclick="createRoom()">Criar Sala</button>
+            </div>
+        </div>
+
+        <div id="chat-section" style="display: none;">
+            <h2 id="current-room-name">Sala</h2>
+            <button onclick="backToDashboard()">Sair da Sala</button>
+            
+            <div class="chat-container">
+                <div class="users-panel">
+                    <h3>Usuários Online</h3>
+                    <div id="online-users"></div>
+                </div>
+                <div class="messages-panel">
+                    <div id="messages"></div>
+                    <div class="input-area">
+                        <input type="text" id="message-input" placeholder="Digite sua mensagem...">
+                        <button onclick="sendMessage()">Enviar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
